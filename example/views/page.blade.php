@@ -109,15 +109,17 @@
   const live = document.getElementById('live');
   if (live) {
     let last = null;
-    setInterval(async () => {
+    const tick = async () => {
       if (document.hidden) return;
       const response = await fetch('/live').catch(() => null);
       if (!response || !response.ok) return;
       const html = await response.text();
       // Replace only on a change, so entrance motion does not replay.
-      if (last !== null && html !== last) live.innerHTML = html;
+      if (html !== last) live.innerHTML = html;
       last = html;
-    }, 5000);
+    };
+    tick();
+    setInterval(tick, 5000);
   }
 </script>
 </body>

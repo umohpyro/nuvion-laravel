@@ -48,6 +48,8 @@ return $payment->checkout_url
 
 `key` is your own id for what is being paid. Calling again with it never starts a second payment; a failed, cancelled or expired one gets a fresh attempt.
 
+`returnUrl` must be a public https address: Nuvion refuses one such as `http://127.0.0.1:8000`.
+
 The payer comes back to `returnUrl` whether or not they paid, so ask Nuvion, never the URL. Look the payment up from your own order:
 
 ```php

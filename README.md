@@ -6,6 +6,10 @@ An **unofficial**, early (0.1) project, not endorsed by Nuvion. Private and not 
 
 Needs PHP 8.2+ and Laravel 12 or 13 (13 needs PHP 8.3+).
 
+## Try it
+
+**[nuvion-laravel.umoh.name.ng](https://nuvion-laravel.umoh.name.ng)** runs the package on your own sandbox key: pay by open banking or bank transfer and watch the events arrive. Its code is in [`example/`](example), and `docker build -f example/Dockerfile .` builds it.
+
 ## Install
 
 Until it is published, add the repository to your app's `composer.json`:

@@ -17,6 +17,7 @@ RUN composer create-project laravel/laravel:^12.0 app --no-dev --no-interaction 
 COPY example/bootstrap.php app/bootstrap/app.php
 COPY example/web.php app/routes/web.php
 COPY example/Workspace.php app/app/Workspace.php
+COPY example/SecurityHeaders.php app/app/SecurityHeaders.php
 COPY example/views app/resources/views
 COPY example/app.css app/public/app.css
 COPY example/start.sh /usr/local/bin/start

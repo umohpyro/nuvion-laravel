@@ -23,6 +23,9 @@ if (str_starts_with((string) config('app.url'), 'https://')) {
     URL::forceScheme('https');
 }
 
+// A page that takes a key is never framed, sniffed or named to other sites.
+app('router')->pushMiddlewareToGroup('web', App\SecurityHeaders::class);
+
 // The package's events, written to the visitor's activity panel.
 $log = fn (string $title, string $detail) => app()->bound(Workspace::class) ? app(Workspace::class)->log($title, $detail) : null;
 Event::listen(PaymentPaid::class, fn (PaymentPaid $e) => $log('PaymentPaid', $e->payment->key));

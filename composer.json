@@ -1,0 +1,27 @@
+{
+    "name": "umohpyro/nuvion-laravel",
+    "description": "Unofficial Laravel package for Nuvion: open banking and bank transfer payments, with verified webhooks.",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.2",
+        "illuminate/console": "^12.0 || ^13.0",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/database": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "umohpyro/nuvion": "^0.2.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.5 || ^12.0"
+    },
+    "autoload": { "psr-4": { "Nuvion\\Laravel\\": "src/" } },
+    "autoload-dev": { "psr-4": { "Nuvion\\Laravel\\Tests\\": "tests/" } },
+    "extra": { "laravel": { "providers": ["Nuvion\\Laravel\\NuvionServiceProvider"] } },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --no-progress --memory-limit=1G"
+    },
+    "config": { "sort-packages": true }
+}

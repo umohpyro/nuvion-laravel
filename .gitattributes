@@ -1,3 +1,6 @@
 * text=auto eol=lf
 /.github export-ignore
 /tests export-ignore
+/example export-ignore
+/.dockerignore export-ignore
+*.sh text eol=lf

@@ -1,8 +1,12 @@
 # Nuvion for Laravel
 
+[![Packagist](https://img.shields.io/packagist/v/umohpyro/nuvion-laravel)](https://packagist.org/packages/umohpyro/nuvion-laravel)
+[![CI](https://github.com/umohpyro/nuvion-laravel/actions/workflows/ci.yml/badge.svg)](https://github.com/umohpyro/nuvion-laravel/actions/workflows/ci.yml)
+[![MIT licence](https://img.shields.io/github/license/umohpyro/nuvion-laravel)](LICENSE)
+
 Take payments with [Nuvion](https://docs.nuvion.co) in a Laravel app: open banking and bank transfer, with verified webhooks. It is built on the [`umohpyro/nuvion`](https://github.com/umohpyro/nuvion-php) PHP SDK.
 
-An **unofficial**, early (0.1) project, not endorsed by Nuvion. Private and not yet released.
+An **unofficial**, early (0.1) project, not endorsed by Nuvion. Open banking, bank transfer and webhooks have been run against the Nuvion sandbox, not production.
 
 Needs PHP 8.2+ and Laravel 12 or 13 (13 needs PHP 8.3+).
 
@@ -12,11 +16,8 @@ Needs PHP 8.2+ and Laravel 12 or 13 (13 needs PHP 8.3+).
 
 ## Install
 
-Until it is published, add the repository to your app's `composer.json`:
-
 ```bash
-composer config repositories.nuvion-laravel vcs https://github.com/umohpyro/nuvion-laravel
-composer require umohpyro/nuvion-laravel:dev-main
+composer require umohpyro/nuvion-laravel
 php artisan migrate
 ```
 
@@ -100,3 +101,11 @@ composer install
 composer test
 composer analyse
 ```
+
+## Related
+
+- [`umohpyro/nuvion`](https://github.com/umohpyro/nuvion-php): the PHP SDK this package is built on, for everything else in the API.
+
+## Licence
+
+[MIT](LICENSE).

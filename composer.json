@@ -2,7 +2,9 @@
     "name": "umohpyro/nuvion-laravel",
     "description": "Unofficial Laravel package for Nuvion: open banking and bank transfer payments, with verified webhooks.",
     "type": "library",
-    "license": "proprietary",
+    "license": "MIT",
+    "keywords": ["nuvion", "laravel", "payments", "open-banking", "bank-transfer", "webhooks"],
+    "homepage": "https://github.com/umohpyro/nuvion-laravel",
     "require": {
         "php": "^8.2",
         "illuminate/console": "^12.0 || ^13.0",

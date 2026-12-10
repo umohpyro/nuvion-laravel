@@ -4,17 +4,20 @@
   --pink: #f63080; --pink-text: #c41e68; --band: #300402; --band-ink: #f4f2f2; --sand-fixed: #f6dcd5;
   --ok: #1f7a4a; --ok-bg: #dff3e7; --bad: #b42323; --bad-bg: #fbe3e1;
   --shadow: 0 18px 44px -24px rgba(48, 4, 2, .4); color-scheme: light;
+  --btn: #d3166a; --hero-bg: linear-gradient(180deg, #fff 0%, #fdf1ed 100%); --grid: rgba(48, 4, 2, .08); --glow: rgba(246, 48, 128, .2); --word: rgba(246, 48, 128, .6);
 }
 :root[data-theme="dark"] {
   --bg: #170504; --surface: #2a0f0d; --ink: #f4f2f2; --muted: #cba9a3; --line: #4a2622; --sand: #43201c;
   --pink-text: #ff77ae; --band: #0f0302; --ok: #6fd69b; --ok-bg: #123a25; --bad: #ff9b94; --bad-bg: #44181a;
   --shadow: 0 18px 44px -24px rgba(0, 0, 0, .8); color-scheme: dark;
+  --hero-bg: #0f0302; --grid: rgba(237, 237, 237, .07); --glow: rgba(246, 48, 128, .28); --word: rgba(246, 48, 128, .7);
 }
 @media (prefers-color-scheme: dark) {
   :root[data-theme="system"] {
     --bg: #170504; --surface: #2a0f0d; --ink: #f4f2f2; --muted: #cba9a3; --line: #4a2622; --sand: #43201c;
     --pink-text: #ff77ae; --band: #0f0302; --ok: #6fd69b; --ok-bg: #123a25; --bad: #ff9b94; --bad-bg: #44181a;
     --shadow: 0 18px 44px -24px rgba(0, 0, 0, .8); color-scheme: dark;
+  --hero-bg: #0f0302; --grid: rgba(237, 237, 237, .07); --glow: rgba(246, 48, 128, .28); --word: rgba(246, 48, 128, .7);
   }
 }
 * { box-sizing: border-box; }
@@ -27,19 +30,25 @@ p { margin: 0 0 12px; }
 small, .muted { color: var(--muted); }
 :focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
 .eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
-.eyebrow.light { color: var(--sand-fixed); }
 
-.top { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--band); color: var(--band-ink); border-bottom: 4px solid var(--pink); }
+.top { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; padding: 14px clamp(16px, 6vw, 72px); background: var(--bg); }
 .top nav { display: flex; gap: 12px; align-items: center; }
-.top a { color: var(--band-ink); }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
 .logo { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--pink); color: #fff; }
-.pill { border: 1px solid rgba(255, 255, 255, .4); border-radius: 999px; padding: 6px 12px; min-height: 36px; background: transparent; color: var(--band-ink); font: 600 .8rem Figtree, system-ui, sans-serif; }
+.pill { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; min-height: 36px; background: transparent; color: var(--ink); font: 600 .8rem Figtree, system-ui, sans-serif; }
 button.pill { cursor: pointer; text-transform: capitalize; }
-.hero { background: linear-gradient(135deg, var(--band) 30%, #7a1030); color: var(--band-ink); padding: 36px 16px 56px; border-radius: 0 0 28px 28px; }
-.hero > div { max-width: 920px; margin: 0 auto; }
 
-.page { max-width: 952px; margin: -24px auto 0; padding: 0 16px 32px; display: grid; gap: 16px; }
+/* The hero of the WooCommerce store: fading grid, glow and an outlined word the headline sits on. */
+.hero { position: relative; overflow: hidden; isolation: isolate; background: var(--hero-bg); border-radius: 0 0 28px 28px; padding: clamp(48px, 9vw, 104px) 24px clamp(40px, 7vw, 80px); text-align: center; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 48px 48px; -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%); }
+.hero::after { content: "BANK"; position: absolute; left: 50%; top: calc(clamp(48px, 9vw, 104px) + 30px); transform: translateX(-50%); z-index: -1; pointer-events: none; font-weight: 800; font-size: clamp(120px, 22vw, 280px); letter-spacing: -.06em; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px var(--word); background: radial-gradient(closest-side, var(--glow), transparent); -webkit-mask-image: linear-gradient(180deg, #000 15%, transparent 55%); mask-image: linear-gradient(180deg, #000 15%, transparent 55%); }
+.hero .eyebrow { font: 500 12px "Geist Mono", ui-monospace, monospace; letter-spacing: .14em; color: var(--pink-text); margin-bottom: 20px; }
+.hero h1 { max-width: 14ch; margin: 0 auto 24px; font-size: clamp(40px, 7.4vw, 72px); font-weight: 600; letter-spacing: -.06em; line-height: 1; text-wrap: balance; }
+.lede { max-width: 38rem; margin: 0 auto 24px; color: var(--muted); font-size: 1.125rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0; }
+a.btn { text-decoration: none; }
+
+.page { max-width: 952px; margin: 24px auto 0; padding: 0 16px 32px; display: grid; gap: 16px; }
 .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); align-items: start; }
 #live { display: grid; gap: 16px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; animation: rise .35s ease-out both; }
@@ -54,7 +63,7 @@ input:not([type="hidden"]) { display: block; width: 100%; margin-top: 4px; paddi
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 999px; border: 1.5px solid transparent; font: 700 .95rem Figtree, system-ui, sans-serif; cursor: pointer; margin-bottom: 8px; transition: transform .15s; }
 .btn:hover { transform: translateY(-2px); }
 .btn:active { transform: scale(.97); }
-.btn.primary { background: var(--pink); color: #fff; }
+.btn.primary { background: var(--btn); color: #fff; }
 .btn.sand { background: var(--sand); color: var(--ink); }
 .btn.outline { border-color: var(--line); background: transparent; color: var(--ink); }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }

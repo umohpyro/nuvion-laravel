@@ -7,7 +7,7 @@
   <meta name="description" content="Open banking and bank transfer payments with Nuvion in a Laravel app. Sandbox only, with your own key.">
   <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'system';</script>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/app.css">
 </head>
 <body>
@@ -15,18 +15,19 @@
   <span class="brand"><span class="logo">N</span> Nuvion for Laravel</span>
   <nav>
     <span class="pill">Sandbox only</span>
-    <a href="https://docs.nuvion.co">Docs</a>
     <button type="button" class="pill" id="theme">Theme</button>
   </nav>
 </header>
 <div class="hero">
-  <div>
-    <p class="eyebrow light">Example app</p>
-    <h1>Take a payment in Laravel</h1>
-    <p>Open banking and bank transfer on your own Nuvion sandbox. Every status you see was read from Nuvion.</p>
-  </div>
+  <p class="eyebrow">Sandbox demo · test money only</p>
+  <h1>Pay by bank, straight from Laravel.</h1>
+  <p class="lede">This app runs the Nuvion package for Laravel on your own sandbox. Take a payment by open banking or bank transfer and watch it turn paid.</p>
+  <p class="hero-actions">
+    <a class="btn primary" href="#start">Try a payment</a>
+    <a class="btn outline" href="https://docs.nuvion.co">Nuvion docs</a>
+  </p>
 </div>
-<main class="page">
+<main class="page" id="start">
   @if (session('error'))<p class="notice bad" role="alert">{{ session('error') }}</p>@endif
   @if (session('notice'))<p class="notice" role="status">{{ session('notice') }}</p>@endif
   @if ($errors->any())<p class="notice bad" role="alert">{{ $errors->first() }}</p>@endif

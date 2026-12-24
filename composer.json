@@ -11,7 +11,7 @@
         "illuminate/contracts": "^12.0 || ^13.0",
         "illuminate/database": "^12.0 || ^13.0",
         "illuminate/support": "^12.0 || ^13.0",
-        "umohpyro/nuvion": "^0.2.0"
+        "umohpyro/nuvion": "^0.4.0"
     },
     "require-dev": {
         "larastan/larastan": "^3.0",

@@ -105,6 +105,8 @@ composer analyse
 ## Related
 
 - [`umohpyro/nuvion`](https://github.com/umohpyro/nuvion-php): the PHP SDK this package is built on, for everything else in the API.
+- Not on PHP? The same API has unofficial clients for [Node.js](https://github.com/umohpyro/nuvion-node),
+  [Python](https://github.com/umohpyro/nuvion-python) and [Go](https://github.com/umohpyro/nuvion-go).
 
 ## Licence
 
